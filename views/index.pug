@@ -1,0 +1,22 @@
+html
+        head
+                title!=title
+                include head
+        body.font-main.text-text-primary.bg-body
+                main.min-h-screen.flex.flex-col.justify-center.items-center.px-6.py-10
+                        .bg-content-bg.rounded-24.shadow-xl.max-w-4xl.w-full.p-10
+                                p.text-center.uppercase.text-xs.tracking-widest.font-semibold.text-gray-400 Self-hosted uploads
+                                h1.text-center.text-4xl.md\:text-5xl.font-bold.mt-2.mb-4 #{title}
+                                p.text-center.text-lg.md\:text-xl.text-text-secondary #{tagline}
+                                .grid.grid-cols-1.md\:grid-cols-3.gap-6.mt-8
+                                        each action in actions
+                                                .flex.flex-col.items-center.text-center.p-4.bg-body.rounded-24.border.border-gray-800.shadow
+                                                        i.fas.fa-2x.mb-3(class=`fa-${action.icon}`)
+                                                        h3.text-xl.font-semibold.mb-1 #{action.label}
+                                                        p.text-sm.text-text-secondary #{action.description}
+                                .text-center.mt-10
+                                        a.link.inline-flex.items-center.gap-2.px-4.py-2.rounded-full.bg-primary.text-white.hover\:bg-primary-dark.transition(href='https://github.com/tycrek/ass#readme' target='_blank')
+                                                i.fas.fa-book-open
+                                                span Read the documentation
+                                        br
+                                        span.block.text-xs.text-text-secondary.mt-3 Built with ❤ using ASS

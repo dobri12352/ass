@@ -72,9 +72,17 @@ app.use(nofavicon);
 // Use custom index, otherwise render README.md
 const ASS_INDEX = indexFile !== '' && fs.existsSync(path('share', indexFile)) && require(`../share/${indexFile}`);
 const ASS_INDEX_ENABLED = typeof ASS_INDEX === typeof Function;
-app.get('/', (req, res, next) => ASS_INDEX_ENABLED // skipcq: JS-0229
-	? ASS_INDEX(req, res, next)
-	: res.redirect(homepage));
+app.get('/', (req: AssRequest, res: AssResponse, next) => ASS_INDEX_ENABLED // skipcq: JS-0229
+        ? ASS_INDEX(req, res, next)
+        : res.render('index', {
+                title: 'ASS: A Super Simple Uploader',
+                tagline: 'The easiest way to self-host a ShareX upload server.',
+                actions: [
+                        { icon: 'upload', label: 'Drop files with ShareX', description: 'Use your token to upload files securely.' },
+                        { icon: 'shield-alt', label: 'Keep control', description: 'Your data stays on your server or storage provider.' },
+                        { icon: 'bolt', label: 'Share instantly', description: 'Get short links to share images, audio, video, and more.' }
+                ]
+        }));
 
 // Set up custom frontend
 const ASS_FRONTEND = fs.existsSync(path(`./${frontendName}/package.json`)) ? (require('submodule'), require(`../${frontendName}`)) : { enabled: false };
